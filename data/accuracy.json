@@ -1,0 +1,104 @@
+{
+ "cities": [
+  {
+   "city": "New York",
+   "nights": 365,
+   "rise": {
+    "typical": 0.3,
+    "worst": 0.32
+   },
+   "highest": {
+    "typical": 0.32,
+    "worst": 0.34
+   },
+   "set": {
+    "typical": 0.3,
+    "worst": 0.32
+   }
+  },
+  {
+   "city": "London",
+   "nights": 365,
+   "rise": {
+    "typical": 0.27,
+    "worst": 0.3
+   },
+   "highest": {
+    "typical": 0.31,
+    "worst": 0.34
+   },
+   "set": {
+    "typical": 0.26,
+    "worst": 0.29
+   }
+  },
+  {
+   "city": "Sydney",
+   "nights": 365,
+   "rise": {
+    "typical": 0.28,
+    "worst": 0.31
+   },
+   "highest": {
+    "typical": 0.32,
+    "worst": 0.34
+   },
+   "set": {
+    "typical": 0.36,
+    "worst": 0.39
+   }
+  },
+  {
+   "city": "Nairobi",
+   "nights": 365,
+   "rise": {
+    "typical": 0.29,
+    "worst": 0.32
+   },
+   "highest": {
+    "typical": 0.32,
+    "worst": 0.35
+   },
+   "set": {
+    "typical": 0.29,
+    "worst": 0.32
+   }
+  },
+  {
+   "city": "Reykjavik",
+   "nights": 365,
+   "rise": {
+    "typical": 0.27,
+    "worst": 0.3
+   },
+   "highest": {
+    "typical": 0.31,
+    "worst": 0.33
+   },
+   "set": {
+    "typical": 0.25,
+    "worst": 0.28
+   }
+  }
+ ],
+ "times_checked": 5475,
+ "typical_seconds": 0.28,
+ "worst_seconds": 0.39,
+ "worst_height_degrees": 0.0077,
+ "heights_checked": 836,
+ "worst_sun_degrees": 0.0053,
+ "histogram": [
+  {
+   "from": 0.0,
+   "to": 0.25,
+   "count": 1711
+  },
+  {
+   "from": 0.25,
+   "to": 0.5,
+   "count": 3764
+  }
+ ],
+ "year": 2027,
+ "checked_with": "Astropy 8.0.3"
+}

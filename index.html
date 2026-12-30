@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orion's Belt tonight</title>
+<meta name="claude:search" content="Website about Orion's Belt. Tonight says whether you can see the three stars from where you are, which way to face and when, using live cloud forecasts. Explore moves around real sky photos, Track keeps a sighting log, and Data shows how accurate the star times are. Night blue design with a red night mode.">
+<meta name="description" content="Can you see Orion's Belt tonight? Where to look and when, for any place on Earth.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header><div class="w">
+ <a class="name" href="#tonight"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true" fill="#e6eeff"><circle cx="5" cy="17" r="3.4"/><circle cx="17" cy="11.4" r="3.8"/><circle cx="29" cy="4.6" r="3"/></svg>Orion's Belt</a>
+ <nav aria-label="Pages"><a href="#tonight">Tonight</a><a href="#explore">Explore</a><a href="#track">Track</a><a href="#data">Data</a></nav>
+ <button id="red" class="quiet" aria-label="Red light" aria-pressed="false"><i></i><span>Red light</span></button>
+</div></header>
+<main>
+<section id="p-tonight">
+ <div class="sky"><canvas id="sky" role="img"></canvas>
+  <div class="w say">
+   <div class="where"><button class="pick" id="pick"></button></div>
+   <h1 id="answer" aria-live="polite">Checking the sky</h1><p id="why"></p>
+  </div></div>
+ <div class="dial"><div class="w">
+  <div class="read"><b id="clock"></b><span id="spot"></span></div>
+  <input id="time" type="range" min="0" max="100" aria-label="Time of night">
+  <div class="dialwrap"><div class="hours" id="hours" role="img"></div><div id="nowmark" hidden></div></div><div class="ticks" id="ticks"></div>
+  <p class="soft small" id="cloudnote" style="margin-top:12px"></p><p class="small" id="source"></p><div class="facts" id="facts"></div>
+ </div></div>
+ <a class="real" href="#explore"><img src="photos/belt-wide.jpg" alt="Photograph of Orion's Belt: three bright blue-white stars, with the Flame and Horsehead nebulas beside Alnitak" width="1500" height="750">
+  <span style="left:31.2%;top:79.4%">Alnitak</span><span style="left:51.3%;top:53.1%">Alnilam</span><span style="left:70.0%;top:21.0%">Mintaka</span>
+  <div class="w"><h2>The real Belt, photographed</h2><p>Explore this photo up close</p></div></a>
+ <div class="band"><div class="w"><h2>Three stars in a row, and what they point to</h2><div class="find" id="find"></div></div></div>
+</section>
+<section id="p-explore" hidden>
+ <div class="map"><div class="view"><canvas id="map" role="img" aria-label="Photograph of the sky around Orion's Belt. Drag to move."></canvas><p id="wait">Loading the photo</p><img id="shot" alt="">
+  <div class="zoom"><button class="quiet" id="out" aria-label="Zoom out">−</button><button class="quiet" id="in" aria-label="Zoom in">+</button></div><button class="quiet" id="close" hidden></button><div id="credit"></div></div>
+  <div class="story" id="story" aria-live="polite"></div></div>
+ <div class="stops" id="stops"></div>
+</section>
+<section id="p-track" hidden>
+ <div class="band" style="padding-top:104px"><div class="w"><h1>Nights you saw the Belt</h1>
+  <div class="log"><form id="add">
+   <div class="two"><label>Date<input class="field" type="date" id="f-date" required></label><label>Sky<select class="field" id="f-sky"><option>Clear</option><option>Some cloud</option><option>City glow</option></select></label></div>
+   <label>Place<input class="field" id="f-place" required maxlength="60" autocomplete="off"></label>
+   <label>What you noticed<textarea class="field" id="f-note" rows="3" maxlength="240"></textarea></label>
+   <button class="main">Save sighting</button>
+   <p class="soft small">Saved in this browser only. Clearing your browser erases it.</p></form>
+   <div><ul id="list"></ul><p class="soft small" id="lognote"></p></div></div></div></div>
+ <div class="band" style="background:var(--deep)"><div class="w"><h2 id="seasonh"></h2><p class="soft" style="margin-top:10px" id="seasonp"></p>
+  <div class="year" id="year" role="img"></div><div class="months" id="months"></div></div></div>
+</section>
+<section id="p-data" hidden>
+ <div class="band" style="padding-top:104px"><div class="w"><h1 id="d-title">How far you can trust it</h1><p id="d-lead" style="margin-top:14px"></p>
+  <div class="nums" id="nums"></div>
+  <h2>Largest gap by city, in seconds</h2><div id="d-table" style="margin-top:14px"></div>
+  <p class="soft small" style="margin-top:14px">Real life is less tidy. Hills and buildings hide the horizon, and changes in the air can shift the moment a star rises by a minute or more.</p></div></div>
+ <div class="band" style="background:var(--deep)"><div class="w"><h2 id="m-title">Tonight's cloud, from three forecasts</h2><p class="soft" id="m-lead" style="margin-top:10px"></p><div class="key" id="m-key"></div><div class="chart" id="models"></div><details id="m-more"><summary>Show the numbers</summary><div id="m-table"></div></details></div></div>
+ <div class="band"><div class="w"><h2>When the Belt can be seen, anywhere on Earth</h2><p class="soft" id="h-lead" style="margin-top:10px"></p><div class="key" id="h-key"></div><div class="chart" id="heat"></div><p class="soft small" style="margin-top:14px">Every square is worked out in your browser, using the same code as the Tonight page.</p></div></div>
+ <div class="band" style="background:var(--deep)"><div class="w"><h2>From raw data to one answer</h2><ol class="how">
+  <li><h3>Collect</h3><p>Star and Sun positions from Astronomy Engine. Cloud from three weather services, through Open-Meteo.</p></li>
+  <li><h3>Calculate</h3><p>Every 5 minutes through the night: how high the Belt is, which way to face, and how dark it is.</p></li>
+  <li><h3>Decide</h3><p>The Sun must be 12 degrees below the horizon and the Belt at least 15 degrees up. Under 40% cloud is a yes, and 70% or more is a no.</p></li>
+  <li><h3>Check</h3><p>Compare a year of star times with Astropy, a separate astronomy library, and test the awkward cases.</p></li></ol>
+  <h3 style="margin-top:40px">What it can't tell you</h3><ul class="plain soft"><li>City glow, mist and trees aren't included.</li><li>Thin high cloud counts the same as thick cloud, though you can often see stars through it.</li><li>The 40% and 70% cutoffs are sensible starting points. They haven't been measured against real nights yet.</li></ul>
+  <p style="margin-top:22px"><a href="data/accuracy.json">See the accuracy results as data</a></p></div></div>
+</section>
+</main>
+<footer><div class="w">
+ <p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>. Star positions by <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>, checked with <a href="https://www.astropy.org/">Astropy</a>.</p>
+ <p>Orion and the pictures in Explore are real photographs taken over many years, not live. Sky survey: Digitized Sky Survey, STScI/NASA, colored by CDS and served through its hips2fits service. Close-ups: NASA, ESA, CSA and STScI, credited on each photo. The landscape on Tonight is a drawing, and Orion is shown larger than life.</p>
+ <p>Your location is rounded to about 10 km before it leaves your device, and is only used for the forecast.</p>
+</div></footer>
+<dialog id="where" aria-labelledby="w-title"><h2 id="w-title">Where are you?</h2><label for="q">City or town</label><input class="field" id="q" autocomplete="off" style="margin-top:6px"><ul id="found"></ul><div class="row"><button class="main" id="loc">Use my location</button><button class="quiet" id="shut">Close</button></div></dialog>
+<div id="toast" role="status"></div><div id="veil"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
