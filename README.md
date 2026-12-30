@@ -2,6 +2,10 @@
 
 Can you see Orion's Belt tonight, which way should you face, and when? This site answers in one sentence for any place on Earth.
 
+## Who made it
+
+Designed and directed by [Sid](https://github.com/sidlopez31703-oss). The idea, the design choices, the focus on data and the final say on every stage are Sid's. Claude, an AI tool, helped write the code.
+
 ## What it does
 
 - **Tonight** works out where the Belt is every 5 minutes, checks how dark the sky is, and compares three cloud forecasts.
@@ -46,5 +50,3 @@ To repeat the accuracy check:
 - Star positions by [Astronomy Engine](https://github.com/cosinekitty/astronomy) (MIT)
 - Sky photos: Digitized Sky Survey, STScI/NASA, colored by CDS and served by hips2fits. Non-commercial use only
 - Close-ups: NASA, ESA, CSA and STScI, credited on each photo
-
-Built with Claude.
